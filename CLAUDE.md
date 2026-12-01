@@ -8,6 +8,7 @@ Proyecto universitario de Ingeniería Web para la Cooperativa de Ahorro y Crédi
 - Mantén todo lo más simple posible. No agregues librerías ni funciones que no pedí.
 - Nunca leas, muestres ni subas backend/.env (tiene secretos).
 - No hagas git commit ni git push sin que yo lo pida. Antes de cada commit, muéstrame git status.
+- En los commits, nunca agregues líneas de Co-Authored-By, Claude-Session ni "Generated with Claude Code". El mensaje del commit debe ser solo el texto que yo indique.
 
 ## Stack
 - Frontend: React con JavaScript y Vite, React Router, CSS normal. Sin TypeScript ni librerías de UI.
