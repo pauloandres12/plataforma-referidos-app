@@ -41,7 +41,8 @@ function Login() {
       })
       const json = await res.json()
       if (res.ok) {
-        navigate(json.usuario.rol === 'administrador' ? '/admin' : '/inicio')      } else {
+        navigate(json.usuario.rol === 'administrador' ? '/admin' : '/inicio')
+      } else {
         setErrorGeneral(json.mensaje)
       }
     } catch {
@@ -115,6 +116,7 @@ function Login() {
                   onChange={(e) => {
                     setCorreo(e.target.value)
                     setErrores({ ...errores, correo: '' })
+                    setErrorGeneral('')
                   }}
                 />
               </div>
@@ -137,6 +139,7 @@ function Login() {
                   onChange={(e) => {
                     setContrasena(e.target.value)
                     setErrores({ ...errores, contrasena: '' })
+                    setErrorGeneral('')
                   }}
                 />
                 <button

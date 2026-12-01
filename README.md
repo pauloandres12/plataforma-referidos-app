@@ -61,4 +61,4 @@ Abre http://localhost:5173
 ## Notas
 
 - El archivo `backend/.env` no se sube a GitHub porque contiene secretos.
-- Las cuentas nuevas quedan en estado `pendiente`. Mientras no exista el panel de administrador, se activan desde phpMyAdmin cambiando `estado` a `activa`.
+- Las cuentas nuevas quedan en estado `pendiente`. El administrador las activa desde el panel de administrador (`/admin`).
