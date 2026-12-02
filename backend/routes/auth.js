@@ -187,14 +187,16 @@ router.get('/yo', verificarToken, async (req, res) => {
     const [filas] = await db.query(
       `SELECT u.id, u.nombres, u.apellidos, u.correo, u.rol, u.estado, u.codigo_referido,
               (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id) AS invitados,
-              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id AND r.rol = 'socio' AND r.estado = 'activa') AS invitados_activos
+              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id AND r.rol = 'socio' AND r.estado = 'activa') AS invitados_activos,
+              (SELECT COALESCE(SUM(m.puntos), 0) FROM movimientos_puntos m WHERE m.usuario_id = u.id) AS puntos
        FROM usuarios u WHERE u.id = ?`,
       [req.usuario.id]
     );
     if (filas.length === 0) {
       return res.status(404).json({ mensaje: 'Usuario no encontrado' });
     }
-    res.json({ usuario: filas[0] });
+    // MySQL devuelve SUM() como texto
+    res.json({ usuario: { ...filas[0], puntos: Number(filas[0].puntos) } });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error en el servidor' });
@@ -205,9 +207,11 @@ router.get('/yo', verificarToken, async (req, res) => {
 router.get('/mis-referidos', verificarToken, soloRol('socio'), async (req, res) => {
   try {
     const [filas] = await db.query(
-      `SELECT nombres, apellidos, producto_interes, rol, estado, creado_en
+      `SELECT nombres, apellidos, producto_interes, rol, estado, creado_en,
+              (SELECT COALESCE(SUM(m.puntos), 0) FROM movimientos_puntos m
+               WHERE m.referido_id = usuarios.id AND m.usuario_id = ?) AS puntos
        FROM usuarios WHERE referido_por = ? ORDER BY creado_en DESC`,
-      [req.usuario.id]
+      [req.usuario.id, req.usuario.id]
     );
     const referidos = filas.map((f) => ({
       nombres: f.nombres,
@@ -215,6 +219,7 @@ router.get('/mis-referidos', verificarToken, soloRol('socio'), async (req, res) 
       producto: f.producto_interes,
       fecha: f.creado_en,
       etapa: f.rol === 'socio' && f.estado === 'activa' ? 'efectivo' : 'registrado',
+      puntos: Number(f.puntos),
     }));
     res.json({ referidos });
   } catch (error) {
