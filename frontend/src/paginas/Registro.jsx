@@ -57,7 +57,7 @@ function Registro() {
   const [verContrasena, setVerContrasena] = useState(false)
   const [errores, setErrores] = useState({})
   const [errorGeneral, setErrorGeneral] = useState('')
-  const [exito, setExito] = useState(false)
+  const [exito, setExito] = useState(null) // { mensaje, referido } cuando se creó la cuenta
   const [cargando, setCargando] = useState(false)
 
   // Si llegó con ?ref=CODIGO, buscamos quién lo invitó
@@ -105,7 +105,7 @@ function Registro() {
       })
       const json = await res.json()
       if (res.ok) {
-        setExito(true)
+        setExito({ mensaje: json.mensaje, referido: Boolean(invitante) })
         setDatos(VACIO)
         setAcepto(false)
       } else {
@@ -168,7 +168,7 @@ function Registro() {
         <div className="registro-tarjeta">
           <div className="registro-cabecera">
             <span className="registro-chip">{invitante ? 'Registro de Referido' : 'Registro de Socio'}</span>
-            <span className="registro-estado">Pendiente de verificación</span>
+            <span className="registro-estado">{invitante ? 'Acceso inmediato' : 'Pendiente de verificación'}</span>
           </div>
           <h2>Únete a Coopera ++</h2>
           <p className="registro-subtitulo">Completa tus datos para activar tu cuenta cooperativa.</p>
@@ -273,7 +273,11 @@ function Registro() {
             </button>
           </form>
 
-          <p className="registro-nota">Tu cuenta quedará pendiente hasta que la Cooperativa la verifique.</p>
+          <p className="registro-nota">
+            {invitante
+              ? 'Tu cuenta de referido se activa al instante.'
+              : 'Tu cuenta quedará pendiente hasta que la Cooperativa la verifique.'}
+          </p>
 
           {errorGeneral && (
             <div className="registro-error" role="alert">
@@ -285,8 +289,8 @@ function Registro() {
           {exito && (
             <div className="registro-exito" role="status">
               <span>
-                ¡Cuenta creada! Cuando la Cooperativa la active podrás
-                <Link to="/login">iniciar sesión</Link>.
+                {exito.mensaje}
+                {exito.referido && <Link to="/login">Iniciar sesión</Link>}
               </span>
             </div>
           )}

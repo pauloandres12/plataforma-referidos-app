@@ -100,7 +100,7 @@ function PanelAdmin() {
       <div className="adm-contenido">
         <div className="adm-migas">PLATAFORMA COOPERA ++ · SEGURIDAD Y CONTROL</div>
         <h1>Gestión de Usuarios</h1>
-        <p>Verifica y activa las cuentas nuevas de socios y referidos.</p>
+        <p>Verifica y activa las cuentas nuevas de socios. Los referidos entran con acceso inmediato.</p>
 
         <div className="adm-kpis">
           <div className="adm-kpi">
