@@ -1,0 +1,267 @@
+/* Estilos extra del dashboard del referido. Se apoyan en inicio.css */
+
+.ref-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ref-candado {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- Menú con elementos bloqueados ---------- */
+.ini-pagina .ref-menu-bloqueado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.ini-pagina .ref-menu-bloqueado:hover {
+  background: #f1f5f9;
+  opacity: 0.9;
+}
+
+.ini-pagina .ref-menu-bloqueado:focus-visible,
+.ini-pagina button.ref-bloqueada:focus-visible,
+.ini-pagina .ref-boton:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
+.ini-estado-pill.referido {
+  background: #e3eef9;
+  color: #1b4a78;
+}
+
+/* ---------- Bloque azul principal ---------- */
+.ref-banner {
+  margin-top: 24px;
+}
+
+.ref-beneficios {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-beneficios li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.ref-beneficios li::before {
+  content: '✓';
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffc600;
+  color: #1b4a78;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ini-pagina .ref-boton-amarillo {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #ffc600;
+  color: #1b4a78;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ini-pagina .ref-boton-amarillo:hover {
+  background: #ffd333;
+}
+
+/* ---------- Tarjetas bloqueadas ---------- */
+.ref-bloqueada {
+  background: #f8fafc;
+}
+
+/* Las tarjetas son botones: se ven como tarjetas y abren la ventana de candado */
+.ini-pagina button.ref-bloqueada {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ini-pagina button.ref-bloqueada:hover {
+  background: #eef3f9;
+  border-color: #cbd5e1;
+}
+
+.ref-bloqueada .ini-kpi-titulo,
+.ref-bloqueada strong {
+  color: #64748b;
+}
+
+.ref-kpi-candado {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+  color: #94a3b8;
+}
+
+.ref-kpi-candado .ref-candado {
+  width: 28px;
+  height: 28px;
+}
+
+.ref-solo-socios {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #e3eef9;
+  color: #1b4a78;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ref-solo-socios .ref-candado {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Ventana modal ---------- */
+.ref-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.ref-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.ref-modal h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1b4a78;
+}
+
+.ref-modal p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.ref-modal-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ini-pagina .ref-boton {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ini-pagina .ref-boton.primario {
+  border: none;
+  background: #296bab;
+  color: #fff;
+}
+
+.ini-pagina .ref-boton.primario:hover {
+  background: #1b4a78;
+}
+
+.ini-pagina .ref-boton.secundario {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+}
+
+.ini-pagina .ref-boton.secundario:hover {
+  background: #f1f5f9;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .ref-pagina .ini-header {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px 12px;
+    padding: 12px 16px;
+  }
+
+  /* inicio.css oculta el menú aquí; en el referido se queda y se desliza de lado */
+  .ref-pagina .ini-menu {
+    display: flex;
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .ref-pagina .ini-menu span {
+    white-space: nowrap;
+  }
+
+  .ref-pagina .ini-contenido {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ini-kpis.ref-kpis,
+  .ini-accesos.ref-accesos {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-modal-botones .ref-boton {
+    flex: 1;
+  }
+}
