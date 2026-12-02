@@ -81,6 +81,25 @@
   color: #296bab;
 }
 
+/* Enlaces del menú: se ven igual que los span */
+.ini-menu a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+}
+
+.ini-menu a:hover {
+  background: #f1f5f9;
+}
+
+.ini-menu a:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
 .ini-derecha {
   display: flex;
   align-items: center;

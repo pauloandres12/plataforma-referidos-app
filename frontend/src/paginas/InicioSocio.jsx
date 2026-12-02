@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import './inicio.css'
 import logoIcono from '../assets/login/logo-icono.svg'
@@ -60,7 +60,7 @@ function InicioSocio() {
 
         <div className="ini-menu">
           <span className="activo">Inicio</span>
-          <span title="Próximamente">Mis Referidos</span>
+          <Link to="/mis-referidos">Mis Referidos</Link>
           <span title="Próximamente">Puntos y Recompensas</span>
           <span title="Próximamente">Aprende</span>
           <span title="Próximamente">Comunidad</span>
