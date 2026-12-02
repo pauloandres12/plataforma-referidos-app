@@ -17,6 +17,7 @@ function InicioSocio() {
       })
       .then((json) => {
         if (json.usuario.rol === 'administrador') navigate('/admin')
+        else if (json.usuario.rol === 'referido') navigate('/referido')
         else setUsuario(json.usuario)
       })
       .catch(() => navigate('/login'))

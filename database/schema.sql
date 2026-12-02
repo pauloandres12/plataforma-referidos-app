@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   contrasena_hash VARCHAR(255) NOT NULL,
   foto VARCHAR(255),
   perfil_privado BOOLEAN NOT NULL DEFAULT FALSE,
-  rol ENUM('socio', 'administrador', 'gestor') NOT NULL DEFAULT 'socio',
+  rol ENUM('socio', 'administrador', 'gestor', 'referido') NOT NULL DEFAULT 'socio',
   estado ENUM('pendiente', 'activa', 'inactiva') NOT NULL DEFAULT 'pendiente',
   codigo_referido VARCHAR(20) UNIQUE,
   referido_por INT NULL,

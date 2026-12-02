@@ -70,7 +70,7 @@ router.post('/registro', async (req, res) => {
     let referidoPor = null;
     if (codigo_invitacion) {
       const [invitantes] = await db.query(
-        "SELECT id FROM usuarios WHERE codigo_referido = ? AND estado = 'activa'",
+        "SELECT id FROM usuarios WHERE codigo_referido = ? AND estado = 'activa' AND rol = 'socio'",
         [codigo_invitacion]
       );
       if (invitantes.length === 0) {
@@ -78,6 +78,10 @@ router.post('/registro', async (req, res) => {
       }
       referidoPor = invitantes[0].id;
     }
+
+    // Con invitación válida: referido activo. Sin invitación: socio pendiente
+    const rol = referidoPor ? 'referido' : 'socio';
+    const estado = referidoPor ? 'activa' : 'pendiente';
 
     const hash = await bcrypt.hash(contrasena, 10);
 
@@ -87,13 +91,15 @@ router.post('/registro', async (req, res) => {
         await db.query(
           `INSERT INTO usuarios
             (nombres, apellidos, identificacion, correo, telefono, producto_interes,
-             contrasena_hash, codigo_referido, referido_por, acepto_politica)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, TRUE)`,
+             contrasena_hash, codigo_referido, referido_por, rol, estado, acepto_politica)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, TRUE)`,
           [nombres, apellidos, identificacion, correo, telefono, producto_interes,
-            hash, generarCodigo(nombres), referidoPor]
+            hash, generarCodigo(nombres), referidoPor, rol, estado]
         );
         return res.status(201).json({
-          mensaje: 'Registro exitoso. Tu cuenta está pendiente de verificación por la Cooperativa.',
+          mensaje: referidoPor
+            ? 'Tu cuenta de referido está lista. Ya puedes iniciar sesión.'
+            : 'Registro exitoso. Tu cuenta está pendiente de verificación por la Cooperativa.',
         });
       } catch (error) {
         const codigoRepetido = error.code === 'ER_DUP_ENTRY' && error.message.includes('codigo_referido');
@@ -110,7 +116,7 @@ router.post('/registro', async (req, res) => {
 router.get('/invitacion/:codigo', async (req, res) => {
   try {
     const [filas] = await db.query(
-      "SELECT nombres, apellidos FROM usuarios WHERE codigo_referido = ? AND estado = 'activa'",
+      "SELECT nombres, apellidos FROM usuarios WHERE codigo_referido = ? AND estado = 'activa' AND rol = 'socio'",
       [req.params.codigo]
     );
     if (filas.length === 0) {
@@ -181,7 +187,7 @@ router.get('/yo', verificarToken, async (req, res) => {
     const [filas] = await db.query(
       `SELECT u.id, u.nombres, u.apellidos, u.correo, u.rol, u.estado, u.codigo_referido,
               (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id) AS invitados,
-              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id AND r.estado = 'activa') AS invitados_activos
+              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id AND r.rol = 'socio' AND r.estado = 'activa') AS invitados_activos
        FROM usuarios u WHERE u.id = ?`,
       [req.usuario.id]
     );
