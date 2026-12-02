@@ -4,6 +4,8 @@ const { verificarToken } = require('../middleware/auth');
 
 const router = express.Router();
 
+const PUNTOS_POR_REFERIDO = 200; // Valor provisional: lo definirá la Cooperativa
+
 // Solo el administrador puede usar estas rutas (RNF02)
 function soloAdmin(req, res, next) {
   if (req.usuario.rol !== 'administrador') {
@@ -50,6 +52,55 @@ router.patch('/usuarios/:id/estado', async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error en el servidor' });
+  }
+});
+
+// Convierte a un referido en socio y le da puntos a quien lo invitó
+router.patch('/usuarios/:id/convertir', async (req, res) => {
+  if (!/^\d+$/.test(req.params.id) || Number(req.params.id) <= 0) {
+    return res.status(400).json({ mensaje: 'Id no válido' });
+  }
+  const id = Number(req.params.id);
+
+  let conexion;
+  try {
+    conexion = await db.getConnection();
+    await conexion.beginTransaction();
+
+    const [filas] = await conexion.query(
+      'SELECT id, rol, referido_por FROM usuarios WHERE id = ? FOR UPDATE',
+      [id]
+    );
+    if (filas.length === 0) {
+      await conexion.rollback();
+      return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+    }
+    const usuario = filas[0];
+    if (usuario.rol !== 'referido') {
+      await conexion.rollback();
+      return res.status(400).json({ mensaje: 'Solo se puede convertir a un referido' });
+    }
+
+    await conexion.query("UPDATE usuarios SET rol = 'socio', estado = 'activa' WHERE id = ?", [id]);
+
+    let puntosAcreditados = 0;
+    if (usuario.referido_por !== null) {
+      await conexion.query(
+        `INSERT IGNORE INTO movimientos_puntos (usuario_id, puntos, motivo, referido_id)
+         VALUES (?, ?, ?, ?)`,
+        [usuario.referido_por, PUNTOS_POR_REFERIDO, 'referido_efectivo', id]
+      );
+      puntosAcreditados = PUNTOS_POR_REFERIDO;
+    }
+
+    await conexion.commit();
+    res.json({ mensaje: 'Referido convertido en socio', puntos_acreditados: puntosAcreditados });
+  } catch (error) {
+    if (conexion) await conexion.rollback().catch(() => {});
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error en el servidor' });
+  } finally {
+    if (conexion) conexion.release();
   }
 });
 

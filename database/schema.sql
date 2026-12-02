@@ -23,3 +23,17 @@ CREATE TABLE IF NOT EXISTS usuarios (
   CONSTRAINT fk_usuarios_referido_por
     FOREIGN KEY (referido_por) REFERENCES usuarios(id) ON DELETE SET NULL
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS movimientos_puntos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  puntos INT NOT NULL,
+  motivo VARCHAR(50) NOT NULL,
+  referido_id INT NULL,
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_movimientos_usuario
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+  CONSTRAINT fk_movimientos_referido
+    FOREIGN KEY (referido_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+  UNIQUE KEY uq_punto_referido (usuario_id, motivo, referido_id)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
