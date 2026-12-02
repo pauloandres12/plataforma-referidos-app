@@ -3,7 +3,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const db = require('../db');
-const { verificarToken } = require('../middleware/auth');
+const { verificarToken, soloRol } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -195,6 +195,28 @@ router.get('/yo', verificarToken, async (req, res) => {
       return res.status(404).json({ mensaje: 'Usuario no encontrado' });
     }
     res.json({ usuario: filas[0] });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error en el servidor' });
+  }
+});
+
+// Personas que invitó el socio con sesión. Sin cédula, correo ni teléfono (LOPDP)
+router.get('/mis-referidos', verificarToken, soloRol('socio'), async (req, res) => {
+  try {
+    const [filas] = await db.query(
+      `SELECT nombres, apellidos, producto_interes, rol, estado, creado_en
+       FROM usuarios WHERE referido_por = ? ORDER BY creado_en DESC`,
+      [req.usuario.id]
+    );
+    const referidos = filas.map((f) => ({
+      nombres: f.nombres,
+      apellidos: f.apellidos,
+      producto: f.producto_interes,
+      fecha: f.creado_en,
+      etapa: f.rol === 'socio' && f.estado === 'activa' ? 'efectivo' : 'registrado',
+    }));
+    res.json({ referidos });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error en el servidor' });
