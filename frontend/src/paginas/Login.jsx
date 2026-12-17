@@ -42,7 +42,7 @@ function Login() {
       const json = await res.json()
       if (res.ok) {
         const rol = json.usuario.rol
-        navigate(rol === 'administrador' ? '/admin' : rol === 'referido' ? '/referido' : '/inicio')
+        navigate(rol === 'administrador' ? '/admin' : '/inicio')
       } else {
         setErrorGeneral(json.mensaje)
       }

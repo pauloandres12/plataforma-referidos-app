@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { API } from '../api'
 import './registro.css'
 import logoFondo from '../assets/login/logo-fondo.svg'
@@ -47,30 +47,13 @@ function validar(datos, acepto) {
 }
 
 function Registro() {
-  const [params] = useSearchParams()
-  const codigoInvitacion = params.get('ref') || ''
-
-  const [invitante, setInvitante] = useState(null)
-  const [invitacionMala, setInvitacionMala] = useState(false)
   const [datos, setDatos] = useState(VACIO)
   const [acepto, setAcepto] = useState(false)
   const [verContrasena, setVerContrasena] = useState(false)
   const [errores, setErrores] = useState({})
   const [errorGeneral, setErrorGeneral] = useState('')
-  const [exito, setExito] = useState(null) // { mensaje, referido } cuando se creó la cuenta
+  const [exito, setExito] = useState(null) // { mensaje } cuando se creó la cuenta
   const [cargando, setCargando] = useState(false)
-
-  // Si llegó con ?ref=CODIGO, buscamos quién lo invitó
-  useEffect(() => {
-    if (!codigoInvitacion) return
-    fetch(`${API}/auth/invitacion/${encodeURIComponent(codigoInvitacion)}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Código no válido')
-        return res.json()
-      })
-      .then((json) => setInvitante(json.invitante))
-      .catch(() => setInvitacionMala(true))
-  }, [codigoInvitacion])
 
   const cambiar = (campo, valor) => {
     setDatos({ ...datos, [campo]: valor })
@@ -100,12 +83,11 @@ function Registro() {
           producto_interes: datos.producto_interes,
           contrasena: datos.contrasena,
           acepto_politica: acepto,
-          codigo_invitacion: invitante ? codigoInvitacion : undefined,
         }),
       })
       const json = await res.json()
       if (res.ok) {
-        setExito({ mensaje: json.mensaje, referido: Boolean(invitante) })
+        setExito({ mensaje: json.mensaje })
         setDatos(VACIO)
         setAcepto(false)
       } else {
@@ -117,10 +99,6 @@ function Registro() {
       setCargando(false)
     }
   }
-
-  const iniciales = invitante
-    ? `${invitante.nombres[0] || ''}${invitante.apellidos[0] || ''}`.toUpperCase()
-    : ''
 
   return (
     <div className="registro-pagina">
@@ -143,32 +121,11 @@ function Registro() {
         </p>
       </header>
 
-      {invitante && (
-        <div className="registro-invitacion">
-          <div className="registro-invitante">
-            <div className="registro-avatar">{iniciales}</div>
-            <div>
-              <strong>
-                Te invitó {invitante.nombres} {invitante.apellidos}
-              </strong>
-              <small>Socio activo • Programa de Beneficios Coopera ++</small>
-            </div>
-          </div>
-          <span className="registro-premio">★ Gana puntos de bienvenida</span>
-        </div>
-      )}
-
-      {invitacionMala && (
-        <div className="registro-invitacion-mala">
-          El enlace de invitación no es válido. Puedes registrarte igual sin él.
-        </div>
-      )}
-
       <main className="registro-main">
         <div className="registro-tarjeta">
           <div className="registro-cabecera">
-            <span className="registro-chip">{invitante ? 'Registro de Referido' : 'Registro de Socio'}</span>
-            <span className="registro-estado">{invitante ? 'Acceso inmediato' : 'Pendiente de verificación'}</span>
+            <span className="registro-chip">Registro de Socio</span>
+            <span className="registro-estado">Pendiente de verificación</span>
           </div>
           <h2>Únete a Coopera ++</h2>
           <p className="registro-subtitulo">Completa tus datos para activar tu cuenta cooperativa.</p>
@@ -274,9 +231,7 @@ function Registro() {
           </form>
 
           <p className="registro-nota">
-            {invitante
-              ? 'Tu cuenta de referido se activa al instante.'
-              : 'Tu cuenta quedará pendiente hasta que la Cooperativa la verifique.'}
+            Tu cuenta será verificada por la Cooperativa antes de activarse.
           </p>
 
           {errorGeneral && (
@@ -288,10 +243,7 @@ function Registro() {
 
           {exito && (
             <div className="registro-exito" role="status">
-              <span>
-                {exito.mensaje}
-                {exito.referido && <Link to="/login">Iniciar sesión</Link>}
-              </span>
+              <span>{exito.mensaje}</span>
             </div>
           )}
         </div>

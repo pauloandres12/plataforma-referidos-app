@@ -100,7 +100,7 @@ function PanelAdmin() {
       <div className="adm-contenido">
         <div className="adm-migas">PLATAFORMA COOPERA ++ · SEGURIDAD Y CONTROL</div>
         <h1>Gestión de Usuarios</h1>
-        <p>Verifica y activa las cuentas nuevas de socios. Los referidos entran con acceso inmediato.</p>
+        <p>Verifica y activa las cuentas nuevas de socios.</p>
 
         <div className="adm-kpis">
           <div className="adm-kpi">
@@ -145,7 +145,6 @@ function PanelAdmin() {
                   <th>Nombre y cédula</th>
                   <th>Correo y teléfono</th>
                   <th>Producto</th>
-                  <th>Invitado por</th>
                   <th>Rol</th>
                   <th>Estado</th>
                   <th>Acción</th>
@@ -163,7 +162,6 @@ function PanelAdmin() {
                       <small>{u.telefono || '—'}</small>
                     </td>
                     <td>{PRODUCTO[u.producto_interes] || '—'}</td>
-                    <td>{u.invitado_por || '—'}</td>
                     <td>{u.rol}</td>
                     <td>
                       <span className={`adm-estado ${u.estado}`}>{u.estado}</span>

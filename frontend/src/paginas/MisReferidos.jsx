@@ -33,7 +33,6 @@ function MisReferidos() {
       .then((json) => {
         const rol = json.usuario.rol
         if (rol === 'administrador') navigate('/admin')
-        else if (rol === 'referido') navigate('/referido')
         else if (rol !== 'socio') navigate('/inicio')
         else {
           setUsuario(json.usuario)
