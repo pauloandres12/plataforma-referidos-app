@@ -33,7 +33,6 @@ router.post('/registro', async (req, res) => {
     producto_interes,
     contrasena,
     acepto_politica,
-    codigo_invitacion,
   } = req.body;
 
   if (!nombres || !apellidos || !identificacion || !correo || !telefono || !producto_interes || !contrasena) {
@@ -66,40 +65,22 @@ router.post('/registro', async (req, res) => {
       return res.status(409).json({ mensaje: 'El correo o la identificación ya están registrados' });
     }
 
-    // Si llegó con enlace de invitación, buscamos al socio que lo invitó
-    let referidoPor = null;
-    if (codigo_invitacion) {
-      const [invitantes] = await db.query(
-        "SELECT id FROM usuarios WHERE codigo_referido = ? AND estado = 'activa' AND rol = 'socio'",
-        [codigo_invitacion]
-      );
-      if (invitantes.length === 0) {
-        return res.status(400).json({ mensaje: 'El enlace de invitación no es válido' });
-      }
-      referidoPor = invitantes[0].id;
-    }
-
-    // Con invitación válida: referido activo. Sin invitación: socio pendiente
-    const rol = referidoPor ? 'referido' : 'socio';
-    const estado = referidoPor ? 'activa' : 'pendiente';
-
     const hash = await bcrypt.hash(contrasena, 10);
 
+    // Todo registro nuevo es un socio pendiente de verificación (lo decide el servidor)
     // Reintenta si por casualidad el código generado ya existe
     for (let intento = 0; intento < 5; intento++) {
       try {
         await db.query(
           `INSERT INTO usuarios
             (nombres, apellidos, identificacion, correo, telefono, producto_interes,
-             contrasena_hash, codigo_referido, referido_por, rol, estado, acepto_politica)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, TRUE)`,
+             contrasena_hash, codigo_referido, rol, estado, acepto_politica)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'socio', 'pendiente', TRUE)`,
           [nombres, apellidos, identificacion, correo, telefono, producto_interes,
-            hash, generarCodigo(nombres), referidoPor, rol, estado]
+            hash, generarCodigo(nombres)]
         );
         return res.status(201).json({
-          mensaje: referidoPor
-            ? 'Tu cuenta de referido está lista. Ya puedes iniciar sesión.'
-            : 'Registro exitoso. Tu cuenta está pendiente de verificación por la Cooperativa.',
+          mensaje: 'Registro exitoso. Tu cuenta está pendiente de verificación por la Cooperativa.',
         });
       } catch (error) {
         const codigoRepetido = error.code === 'ER_DUP_ENTRY' && error.message.includes('codigo_referido');
