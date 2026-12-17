@@ -1,0 +1,309 @@
+/* Pantalla pública de invitación. Una sola columna, pensada para abrirse desde el celular */
+
+.inv-pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f4f8;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Encabezado ---------- */
+.inv-pagina .inv-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #fff;
+}
+
+.inv-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e3eef9;
+  flex-shrink: 0;
+}
+
+.inv-logo img {
+  display: block;
+}
+
+.inv-marca-nombre {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #296bab;
+}
+
+.inv-marca-nombre span {
+  color: #fdc400;
+}
+
+.inv-marca-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+/* ---------- Banda amarilla ---------- */
+.inv-banda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #fdc400;
+}
+
+.inv-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #296bab;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.inv-banda strong {
+  display: block;
+  font-size: 14px;
+  color: #1b4a78;
+}
+
+.inv-banda small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b4a78;
+}
+
+/* ---------- Tarjeta ---------- */
+.inv-pagina .inv-main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
+}
+
+.inv-tarjeta {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.inv-tarjeta h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1b4a78;
+}
+
+.inv-subtitulo {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.inv-aviso-enlace,
+.inv-cargando {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #414750;
+}
+
+.inv-aviso-enlace {
+  font-weight: 700;
+  color: #ba1a1a;
+}
+
+/* ---------- Formulario ---------- */
+.inv-pagina .inv-form {
+  display: block;
+  margin-top: 20px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.inv-pagina .inv-campo {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.inv-pagina .inv-etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1b4a78;
+}
+
+/* 16px evita que el celular haga zoom al tocar el campo */
+.inv-pagina .inv-campo input[type='text'] {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f4f8;
+  font-family: inherit;
+  font-size: 16px;
+  color: #191c1e;
+  box-shadow: inset 0 0 0 1px #e2e8f0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.inv-pagina .inv-campo input[type='text']::placeholder {
+  color: #8c94a0;
+}
+
+.inv-pagina .inv-campo input[type='text']:focus {
+  box-shadow: inset 0 0 0 2px #296bab;
+}
+
+.inv-pagina .inv-campo input[type='text'].invalido {
+  box-shadow: inset 0 0 0 1px #ba1a1a;
+}
+
+.inv-pagina .inv-campo input[type='text'].invalido:focus {
+  box-shadow: inset 0 0 0 2px #ba1a1a;
+}
+
+.inv-aviso {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #ba1a1a;
+}
+
+.inv-pagina .inv-check-texto {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #1b4a78;
+  cursor: pointer;
+}
+
+.inv-pagina .inv-check-texto input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #296bab;
+}
+
+.inv-pagina .inv-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  padding: 0;
+  background: #fdc400;
+  color: #251a00;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inv-pagina .inv-boton:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.inv-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #ffdad6;
+  color: #ba1a1a;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.inv-error img {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---------- Éxito ---------- */
+.inv-exito {
+  text-align: center;
+}
+
+.inv-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inv-check svg {
+  width: 32px;
+  height: 32px;
+}
+
+.inv-exito p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #414750;
+}
+
+.inv-siguiente {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #fff8db;
+  border: 1px solid #fdc400;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  color: #1b4a78;
+}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (min-width: 600px) {
+  .inv-pagina .inv-main {
+    padding-top: 40px;
+  }
+
+  .inv-tarjeta {
+    padding: 32px;
+  }
+}
