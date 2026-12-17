@@ -63,7 +63,7 @@ function MisReferidos() {
 
   if (!usuario) return <p style={{ padding: 32 }}>Cargando...</p>
 
-  const enlace = `${window.location.origin}/registro?ref=${usuario.codigo_referido}`
+  const enlace = `${window.location.origin}/invitacion?ref=${usuario.codigo_referido}`
   const iniciales = `${usuario.nombres[0] || ''}${usuario.apellidos[0] || ''}`.toUpperCase()
 
   const copiar = async () => {
