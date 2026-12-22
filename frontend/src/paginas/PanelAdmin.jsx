@@ -5,6 +5,7 @@ import './admin.css'
 import logoIcono from '../assets/login/logo-icono.svg'
 import PublicacionesAdmin from '../componentes/PublicacionesAdmin'
 import CarteraAdmin from '../componentes/CarteraAdmin'
+import ReportesAdmin from '../componentes/ReportesAdmin'
 
 const PRODUCTO = { ahorro: 'Ahorro', credito: 'Crédito', inversion: 'Inversión' }
 const PESTANAS = [
@@ -20,7 +21,7 @@ function PanelAdmin() {
   const [usuarios, setUsuarios] = useState([])
   const [pestana, setPestana] = useState('pendiente')
   const [aviso, setAviso] = useState(null)
-  const [seccion, setSeccion] = useState('usuarios') // 'usuarios', 'publicaciones' o 'cartera'
+  const [seccion, setSeccion] = useState('usuarios') // 'usuarios', 'publicaciones', 'cartera' o 'reportes'
 
   const cargarUsuarios = useCallback(async () => {
     const res = await fetch(`${API}/admin/usuarios`, { credentials: 'include' })
@@ -109,7 +110,13 @@ function PanelAdmin() {
         <div className="adm-item">Referidos <small>Próximamente</small></div>
         <div className="adm-item">Campañas y retos <small>Próximamente</small></div>
         <div className="adm-item">Recompensas <small>Próximamente</small></div>
-        <div className="adm-item">Reportes <small>Próximamente</small></div>
+        <button
+          type="button"
+          className={`adm-item${seccion === 'reportes' ? ' activo' : ''}`}
+          onClick={() => setSeccion('reportes')}
+        >
+          Reportes
+        </button>
 
         <div className="adm-pie">
           {admin.nombres} {admin.apellidos}
@@ -129,6 +136,12 @@ function PanelAdmin() {
       {seccion === 'cartera' && (
         <div className="adm-contenido">
           <CarteraAdmin />
+        </div>
+      )}
+
+      {seccion === 'reportes' && (
+        <div className="adm-contenido">
+          <ReportesAdmin />
         </div>
       )}
 

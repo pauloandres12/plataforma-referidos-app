@@ -1,0 +1,335 @@
+/* Sección Reportes del panel del administrador. Botones, etiquetas y campos definen todo
+   de forma explícita porque index.css tiene estilos globales para button y label */
+.rep-seccion {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #191c1e;
+}
+
+.rep-seccion h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1b4a78;
+}
+
+.rep-seccion .rep-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* ---------- Filtros ---------- */
+.rep-seccion .rep-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.rep-seccion .rep-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.rep-seccion .rep-campo label {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.rep-seccion .rep-campo select,
+.rep-seccion .rep-campo input {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.rep-seccion .rep-campo select:focus,
+.rep-seccion .rep-campo input:focus {
+  outline: 2px solid #296bab;
+  border-color: #296bab;
+}
+
+.rep-seccion .rep-error-campo {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ba1a1a;
+}
+
+.rep-seccion .rep-aviso {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #ffdad6;
+  color: #ba1a1a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+.rep-seccion button {
+  width: auto;
+  margin: 0;
+  font-family: inherit;
+  filter: none;
+  cursor: pointer;
+}
+
+.rep-seccion .rep-boton {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #296bab;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rep-seccion .rep-boton:hover {
+  background: #1b4a78;
+  filter: none;
+}
+
+.rep-seccion .rep-boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rep-seccion .rep-boton:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
+.rep-seccion .rep-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.rep-seccion .rep-acciones small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ---------- Reporte ---------- */
+.rep-seccion .rep-imprimible {
+  margin-top: 16px;
+}
+
+.rep-seccion .rep-encabezado-impresion,
+.rep-seccion .rep-pie {
+  display: none;
+}
+
+.rep-seccion .rep-cifras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rep-seccion .rep-cifras > div {
+  padding: 16px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.rep-seccion .rep-cifras strong {
+  display: block;
+  font-size: 24px;
+  color: #296bab;
+}
+
+.rep-seccion .rep-cifras small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.rep-seccion .rep-nota {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #7a5a00;
+}
+
+.rep-seccion .rep-vacio {
+  margin: 16px 0 0;
+  padding: 32px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+.rep-seccion .rep-tabla-caja {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.rep-seccion .rep-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rep-seccion .rep-tabla th {
+  padding: 12px 16px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rep-seccion .rep-tabla td {
+  padding: 12px 16px;
+  border-top: 1px solid #eef1f5;
+  vertical-align: middle;
+}
+
+.rep-seccion .rep-tabla td small {
+  display: block;
+  color: #64748b;
+}
+
+.rep-seccion .rep-etiqueta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rep-seccion .rep-etiqueta.registrado {
+  background: #fff3c4;
+  color: #7a5a00;
+}
+
+.rep-seccion .rep-etiqueta.efectivo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .rep-seccion .rep-campo {
+    flex: 1 1 100%;
+  }
+
+  .rep-seccion .rep-filtros .rep-boton {
+    width: 100%;
+  }
+
+  .rep-seccion .rep-cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Impresión (guardar como PDF) ----------
+   Solo se imprime .rep-imprimible; todo lo demás se oculta sin depender de otras clases */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  body.rep-imprimiendo {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.rep-imprimiendo * {
+    visibility: hidden;
+  }
+
+  body.rep-imprimiendo .rep-imprimible,
+  body.rep-imprimiendo .rep-imprimible * {
+    visibility: visible;
+  }
+
+  body.rep-imprimiendo .rep-imprimible {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+  }
+
+  body.rep-imprimiendo .rep-encabezado-impresion {
+    display: block;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #296bab;
+  }
+
+  body.rep-imprimiendo .rep-encabezado-impresion strong {
+    font-size: 14px;
+    color: #1b4a78;
+  }
+
+  body.rep-imprimiendo .rep-encabezado-impresion h2 {
+    margin: 4px 0 8px;
+    font-size: 20px;
+  }
+
+  body.rep-imprimiendo .rep-encabezado-impresion p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  body.rep-imprimiendo .rep-tabla-caja {
+    overflow: visible;
+    border: none;
+  }
+
+  body.rep-imprimiendo .rep-tabla thead {
+    display: table-header-group;
+  }
+
+  body.rep-imprimiendo .rep-tabla tr {
+    break-inside: avoid;
+  }
+
+  body.rep-imprimiendo .rep-pie {
+    display: block;
+    margin: 16px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 11px;
+    color: #64748b;
+  }
+}
