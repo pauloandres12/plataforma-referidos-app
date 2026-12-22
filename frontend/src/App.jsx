@@ -4,7 +4,7 @@ import Registro from './paginas/Registro'
 import Login from './paginas/Login'
 import InicioSocio from './paginas/InicioSocio'
 import PanelAdmin from './paginas/PanelAdmin'
-import MisReferidos from './paginas/MisReferidos'
+import Perfil from './paginas/Perfil'
 import Invitacion from './paginas/Invitacion'
 
 function Layout() {
@@ -29,7 +29,8 @@ function App() {
       <Route path="/registro" element={<Registro />} />
       <Route path="/invitacion" element={<Invitacion />} />
       <Route path="/inicio" element={<InicioSocio />} />
-      <Route path="/mis-referidos" element={<MisReferidos />} />
+      <Route path="/perfil" element={<Perfil />} />
+      <Route path="/mis-referidos" element={<Navigate to="/perfil" replace />} />
       <Route path="/admin" element={<PanelAdmin />} />
       <Route path="/bienvenida" element={<Navigate to="/inicio" replace />} />
       <Route element={<Layout />}>

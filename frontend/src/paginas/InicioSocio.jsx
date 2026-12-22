@@ -59,14 +59,14 @@ function InicioSocio() {
 
         <div className="ini-menu">
           <span className="activo">Inicio</span>
-          <Link to="/mis-referidos">Mis Referidos</Link>
+          <Link to="/perfil">Mis Referidos</Link>
           <span title="Próximamente">Puntos y Recompensas</span>
           <span title="Próximamente">Aprende</span>
           <span title="Próximamente">Comunidad</span>
         </div>
 
         <div className="ini-derecha">
-          <span className="ini-puntos-pill">★ 0 pts</span>
+          <span className="ini-puntos-pill">★ {usuario.puntos} pts</span>
           <span className="ini-estado-pill">SOCIO ACTIVO</span>
           <div className="ini-avatar">{iniciales}</div>
           <div className="ini-usuario">
@@ -88,7 +88,7 @@ function InicioSocio() {
         <div className="ini-kpis">
           <div className="ini-kpi">
             <div className="ini-kpi-titulo">Puntos acumulados</div>
-            <div className="ini-kpi-valor dorado">0 pts</div>
+            <div className="ini-kpi-valor dorado">{usuario.puntos} pts</div>
             <div className="ini-kpi-nota">Gana puntos con tus referidos</div>
           </div>
           <div className="ini-kpi">

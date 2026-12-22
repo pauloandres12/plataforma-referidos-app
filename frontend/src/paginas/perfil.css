@@ -1,0 +1,223 @@
+/* Pantalla Perfil del socio */
+.perf-pagina {
+  min-height: 100vh;
+  background: #f3f4f8;
+  font-family: 'Inter', sans-serif;
+  color: #191c1e;
+}
+
+.perf-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.perf-tarjeta {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* ---------- Cabecera ---------- */
+.perf-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.perf-cabecera h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #1b4a78;
+}
+
+.perf-cabecera p {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.perf-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #296bab;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.perf-avatar.chico {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+
+/* ---------- Cifras ---------- */
+.perf-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.perf-cifra {
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.perf-cifra strong {
+  display: block;
+  font-size: 24px;
+  color: #296bab;
+}
+
+.perf-cifra small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ---------- Mis referidos ---------- */
+.perf-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.perf-titulo h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #1b4a78;
+}
+
+.perf-copiar {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #296bab;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perf-copiar:hover {
+  background: #1b4a78;
+}
+
+.perf-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.perf-filtro {
+  padding: 6px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perf-filtro:hover {
+  background: #f1f5f9;
+}
+
+.perf-filtro[aria-pressed='true'] {
+  border-color: #296bab;
+  background: #296bab;
+  color: #fff;
+}
+
+.perf-copiar:focus-visible,
+.perf-filtro:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
+.perf-lista {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perf-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.perf-fila:last-child {
+  border-bottom: none;
+}
+
+.perf-datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.perf-datos strong {
+  display: block;
+  font-size: 14px;
+}
+
+.perf-datos small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.perf-etiqueta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.perf-etiqueta.registrado {
+  background: #fff3c4;
+  color: #7a5a00;
+}
+
+.perf-etiqueta.efectivo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.perf-mensaje {
+  margin: 16px 0 0;
+  padding: 24px 12px;
+  border-radius: 8px;
+  background: #f3f4f8;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+  list-style: none;
+}
+
+.perf-mensaje.error {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.perf-nota {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
