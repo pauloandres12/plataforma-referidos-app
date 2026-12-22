@@ -54,8 +54,40 @@ function IconoTipo({ tipo }) {
   )
 }
 
+// Íconos de las filas de fecha y lugar
+function IconoFila({ tipo }) {
+  return (
+    <svg
+      className="feed-icono-fila"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {tipo === 'fecha' ? (
+        <>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 11h18" />
+        </>
+      ) : (
+        <>
+          <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" />
+          <circle cx="12" cy="9.5" r="2.5" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 function formatearFechaHora(fecha) {
   return new Date(fecha).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' })
+}
+
+function formatearFechaCorta(fecha) {
+  return new Date(fecha).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 function tiempoRelativo(fecha) {
@@ -167,75 +199,138 @@ function InicioSocio() {
 
   if (!usuario) return <p style={{ padding: 32 }}>Cargando...</p>
 
+  // Hasta 3 eventos o capacitaciones que aún no pasan, del más cercano al más lejano
+  const proximas = publicaciones
+    .filter((p) => (p.tipo === 'evento' || p.tipo === 'capacitacion') && p.fecha_evento && new Date(p.fecha_evento) >= new Date())
+    .sort((a, b) => new Date(a.fecha_evento) - new Date(b.fecha_evento))
+    .slice(0, 3)
+
   return (
     <div className="feed-pagina">
       <BarraSocio usuario={usuario} />
 
-      <div className="feed-columna">
-        <h1 className="feed-saludo">Hola, {usuario.nombres.split(' ')[0]}</h1>
+      <div className="feed-layout">
+        <div className="feed-columna">
+          <h1 className="feed-saludo">Hola, {usuario.nombres.split(' ')[0]}</h1>
 
-        {carga === 'cargando' && <p className="feed-mensaje">Cargando publicaciones...</p>}
+          {carga === 'cargando' && <p className="feed-mensaje">Cargando publicaciones...</p>}
 
-        {carga === 'error' && (
-          <p className="feed-mensaje error" role="alert">
-            No se pudo cargar el inicio. Intenta de nuevo.
-          </p>
-        )}
+          {carga === 'error' && (
+            <p className="feed-mensaje error" role="alert">
+              No se pudo cargar el inicio. Intenta de nuevo.
+            </p>
+          )}
 
-        {carga === 'listo' && publicaciones.length === 0 && (
-          <p className="feed-mensaje">Aún no hay publicaciones. Vuelve pronto.</p>
-        )}
+          {carga === 'listo' && publicaciones.length === 0 && (
+            <p className="feed-mensaje">Aún no hay publicaciones. Vuelve pronto.</p>
+          )}
 
-        {carga === 'listo' &&
-          publicaciones.map((p, i) => (
-            <article
-              key={p.id}
-              id={`pub-${p.id}`}
-              className={`feed-tarjeta ${p.tipo}${i === 0 ? ' destacada' : ''}`}
-            >
-              <div className="feed-banda">
-                <IconoTipo tipo={p.tipo} />
-                <div className="feed-banda-texto">
-                  <strong>{TEXTO_TIPO[p.tipo]}</strong>
-                  <small>{tiempoRelativo(p.creado_en)}</small>
-                </div>
-                {i === 0 && <span className="feed-nuevo">Nuevo</span>}
-              </div>
-
-              <div className="feed-cuerpo">
-                <h2>{p.titulo}</h2>
-                <p className="feed-contenido">{p.contenido}</p>
-
-                {p.fecha_evento && <p className="feed-dato">Fecha: {formatearFechaHora(p.fecha_evento)}</p>}
-                {p.lugar && <p className="feed-dato">Lugar: {p.lugar}</p>}
-                {p.enlace_externo && (
-                  <p className="feed-dato">
-                    <a href={p.enlace_externo} target="_blank" rel="noopener noreferrer">
-                      Más información
-                    </a>
-                  </p>
-                )}
-
-                {(p.permite_inscripcion || p.tipo === 'campana') && (
-                  <div className="feed-acciones">
-                    {p.permite_inscripcion &&
-                      (p.inscrito ? (
-                        <span className="feed-inscrito">Ya estás inscrito</span>
-                      ) : (
-                        <button type="button" className="feed-boton azul" onClick={() => abrirDialogo(p)}>
-                          Inscribirme
-                        </button>
-                      ))}
-                    {p.tipo === 'campana' && (
-                      <button type="button" className="feed-boton azul" onClick={() => copiarEnlace(p.id)}>
-                        {copiadoId === p.id ? '¡Copiado!' : 'Copiar mi enlace'}
-                      </button>
-                    )}
+          {carga === 'listo' &&
+            publicaciones.map((p, i) => (
+              <article
+                key={p.id}
+                id={`pub-${p.id}`}
+                className={`feed-tarjeta ${p.tipo}${i === 0 ? ' destacada' : ''}`}
+              >
+                <div className="feed-banda">
+                  <IconoTipo tipo={p.tipo} />
+                  <div className="feed-banda-texto">
+                    <strong>{TEXTO_TIPO[p.tipo]}</strong>
+                    <small>{tiempoRelativo(p.creado_en)}</small>
                   </div>
-                )}
+                  {i === 0 && <span className="feed-nuevo">Nuevo</span>}
+                </div>
+
+                <div className="feed-cuerpo">
+                  <h2>{p.titulo}</h2>
+                  <p className="feed-contenido">{p.contenido}</p>
+
+                  {(p.fecha_evento || p.lugar) && (
+                    <ul className="feed-filas">
+                      {p.fecha_evento && (
+                        <li>
+                          <IconoFila tipo="fecha" />
+                          <span>{formatearFechaHora(p.fecha_evento)}</span>
+                        </li>
+                      )}
+                      {p.lugar && (
+                        <li>
+                          <IconoFila tipo="lugar" />
+                          <span>{p.lugar}</span>
+                        </li>
+                      )}
+                    </ul>
+                  )}
+                  {p.enlace_externo && (
+                    <p className="feed-dato">
+                      <a href={p.enlace_externo} target="_blank" rel="noopener noreferrer">
+                        Más información
+                      </a>
+                    </p>
+                  )}
+
+                  {(p.permite_inscripcion || p.tipo === 'campana') && (
+                    <div className="feed-acciones">
+                      {p.permite_inscripcion &&
+                        (p.inscrito ? (
+                          <span className="feed-inscrito">Ya estás inscrito</span>
+                        ) : (
+                          <button type="button" className="feed-boton azul" onClick={() => abrirDialogo(p)}>
+                            Inscribirme
+                          </button>
+                        ))}
+                      {p.tipo === 'campana' && (
+                        <button type="button" className="feed-boton azul" onClick={() => copiarEnlace(p.id)}>
+                          {copiadoId === p.id ? '¡Copiado!' : 'Copiar mi enlace'}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+        </div>
+
+        <aside className="feed-lateral">
+          <section className="feed-lateral-tarjeta">
+            <h2>Tu resumen</h2>
+            <div className="feed-cifras">
+              <div>
+                <strong>{usuario.puntos}</strong>
+                <small>Puntos</small>
               </div>
-            </article>
-          ))}
+              <div>
+                <strong>{usuario.invitados}</strong>
+                <small>Invitados</small>
+              </div>
+              <div>
+                <strong>{usuario.invitados_activos}</strong>
+                <small>Efectivos</small>
+              </div>
+            </div>
+            <button type="button" className="feed-boton azul feed-completo" onClick={() => copiarEnlace('lateral')}>
+              {copiadoId === 'lateral' ? '¡Copiado!' : 'Copiar mi enlace'}
+            </button>
+          </section>
+
+          <section className="feed-lateral-tarjeta">
+            <h2>Próximas actividades</h2>
+            {proximas.length === 0 ? (
+              <p className="feed-lateral-vacio">No hay actividades próximas.</p>
+            ) : (
+              <ul className="feed-proximas">
+                {proximas.map((p) => (
+                  <li key={p.id}>
+                    <a href={`#pub-${p.id}`}>
+                      <strong>{p.titulo}</strong>
+                      <small>{formatearFechaCorta(p.fecha_evento)}</small>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </aside>
       </div>
 
       {seleccion && (

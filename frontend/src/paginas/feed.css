@@ -7,13 +7,22 @@
   color: #191c1e;
 }
 
+.feed-pagina .feed-layout {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
 .feed-pagina .feed-columna {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
   max-width: 640px;
   margin: 0 auto;
-  padding: 24px 16px;
+}
+
+.feed-pagina .feed-lateral {
+  display: none;
 }
 
 .feed-pagina .feed-saludo {
@@ -126,36 +135,61 @@
 
 /* Cuerpo */
 .feed-pagina .feed-cuerpo {
-  padding: 22px 24px 24px;
+  padding: 28px 32px;
 }
 
 .feed-pagina .feed-cuerpo h2 {
-  margin: 0 0 10px;
-  font-size: 20px;
+  margin: 0 0 12px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .feed-pagina .feed-tarjeta.noticia h2 {
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .feed-pagina .feed-tarjeta.destacada h2 {
-  font-size: 24px;
+  font-size: 26px;
 }
 
 .feed-pagina .feed-contenido {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.7;
   color: #475569;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .feed-pagina .feed-tarjeta.noticia .feed-contenido {
+  font-size: 17px;
+}
+
+.feed-pagina .feed-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-pagina .feed-filas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   font-size: 15px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-icono-fila {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .feed-pagina .feed-dato {
@@ -197,7 +231,7 @@
 }
 
 .feed-pagina .feed-boton {
-  min-height: 40px;
+  min-height: 46px;
   padding: 10px 18px;
   border: none;
   border-radius: 8px;
@@ -249,6 +283,104 @@
   border-color: #ffdad6;
   background: #ffdad6;
   color: #93000a;
+}
+
+/* ---------- Columna lateral (solo en pantallas anchas) ---------- */
+.feed-pagina .feed-lateral-tarjeta {
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.feed-pagina .feed-lateral-tarjeta + .feed-lateral-tarjeta {
+  margin-top: 16px;
+}
+
+.feed-pagina .feed-lateral-tarjeta h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.feed-pagina .feed-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.feed-pagina .feed-cifras strong {
+  display: block;
+  font-size: 22px;
+  color: #296bab;
+}
+
+.feed-pagina .feed-cifras small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.feed-pagina .feed-completo {
+  width: 100%;
+}
+
+.feed-pagina .feed-proximas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-pagina .feed-proximas a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feed-pagina .feed-proximas a:hover strong {
+  color: #296bab;
+}
+
+.feed-pagina .feed-proximas strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-proximas small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.feed-pagina .feed-lateral-vacio {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+@media (min-width: 960px) {
+  .feed-pagina .feed-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 320px;
+    justify-content: center;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .feed-pagina .feed-columna {
+    max-width: none;
+    margin: 0;
+  }
+
+  .feed-pagina .feed-lateral {
+    display: block;
+    position: sticky;
+    top: 90px;
+  }
 }
 
 /* ---------- Diálogo de inscripción ---------- */
@@ -310,8 +442,12 @@
 
 /* ---------- Celular ---------- */
 @media (max-width: 600px) {
-  .feed-pagina .feed-columna {
+  .feed-pagina .feed-layout {
     padding: 16px 12px;
+  }
+
+  .feed-pagina .feed-columna {
+    gap: 24px;
   }
 
   .feed-pagina .feed-banda {
@@ -329,7 +465,7 @@
   }
 
   .feed-pagina .feed-cuerpo {
-    padding: 18px;
+    padding: 22px 20px;
   }
 
   .feed-pagina .feed-cuerpo h2 {
