@@ -4,7 +4,55 @@ import { API } from '../api'
 import BarraSocio from '../componentes/BarraSocio'
 import './feed.css'
 
-const TEXTO_TIPO = { noticia: 'Noticia', evento: 'Evento', capacitacion: 'Capacitación', campana: 'Campaña' }
+const TEXTO_TIPO = { noticia: 'NOTICIA', evento: 'EVENTO', capacitacion: 'CAPACITACIÓN', campana: 'CAMPAÑA' }
+
+// Íconos en SVG en línea (sin librerías): un dibujo por tipo de publicación
+const ICONOS = {
+  noticia: (
+    <>
+      <path d="M4 4h12a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M17 9h3v10a2 2 0 0 1-2 2" />
+      <path d="M8 8h5M8 12h5M8 16h3" />
+    </>
+  ),
+  campana: (
+    <>
+      <path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1z" />
+      <path d="M18.5 9a4 4 0 0 1 0 6" />
+      <path d="M7 15l1.2 5h2.8l-1-4.3" />
+    </>
+  ),
+  evento: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 11h18" />
+    </>
+  ),
+  capacitacion: (
+    <>
+      <path d="M2 9l10-5 10 5-10 5z" />
+      <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" />
+      <path d="M22 9v6" />
+    </>
+  ),
+}
+
+function IconoTipo({ tipo }) {
+  return (
+    <svg
+      className="feed-icono"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {ICONOS[tipo]}
+    </svg>
+  )
+}
 
 function formatearFechaHora(fecha) {
   return new Date(fecha).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' })
@@ -139,47 +187,53 @@ function InicioSocio() {
         )}
 
         {carga === 'listo' &&
-          publicaciones.map((p) => (
-            <article key={p.id} id={`pub-${p.id}`} className="feed-tarjeta">
-              <div className="feed-cabecera">
-                <div className="feed-logo">PJL</div>
-                <div className="feed-quien">
-                  <strong>Cooperativa Padre Julián Lorente</strong>
+          publicaciones.map((p, i) => (
+            <article
+              key={p.id}
+              id={`pub-${p.id}`}
+              className={`feed-tarjeta ${p.tipo}${i === 0 ? ' destacada' : ''}`}
+            >
+              <div className="feed-banda">
+                <IconoTipo tipo={p.tipo} />
+                <div className="feed-banda-texto">
+                  <strong>{TEXTO_TIPO[p.tipo]}</strong>
                   <small>{tiempoRelativo(p.creado_en)}</small>
                 </div>
-                <span className={`feed-tipo ${p.tipo}`}>{TEXTO_TIPO[p.tipo]}</span>
+                {i === 0 && <span className="feed-nuevo">Nuevo</span>}
               </div>
 
-              <h2>{p.titulo}</h2>
-              <p className="feed-contenido">{p.contenido}</p>
+              <div className="feed-cuerpo">
+                <h2>{p.titulo}</h2>
+                <p className="feed-contenido">{p.contenido}</p>
 
-              {p.fecha_evento && <p className="feed-dato">Fecha: {formatearFechaHora(p.fecha_evento)}</p>}
-              {p.lugar && <p className="feed-dato">Lugar: {p.lugar}</p>}
-              {p.enlace_externo && (
-                <p className="feed-dato">
-                  <a href={p.enlace_externo} target="_blank" rel="noopener noreferrer">
-                    Más información
-                  </a>
-                </p>
-              )}
+                {p.fecha_evento && <p className="feed-dato">Fecha: {formatearFechaHora(p.fecha_evento)}</p>}
+                {p.lugar && <p className="feed-dato">Lugar: {p.lugar}</p>}
+                {p.enlace_externo && (
+                  <p className="feed-dato">
+                    <a href={p.enlace_externo} target="_blank" rel="noopener noreferrer">
+                      Más información
+                    </a>
+                  </p>
+                )}
 
-              {(p.permite_inscripcion || p.tipo === 'campana') && (
-                <div className="feed-acciones">
-                  {p.permite_inscripcion &&
-                    (p.inscrito ? (
-                      <span className="feed-inscrito">Ya estás inscrito</span>
-                    ) : (
-                      <button type="button" className="feed-boton azul" onClick={() => abrirDialogo(p)}>
-                        Inscribirme
+                {(p.permite_inscripcion || p.tipo === 'campana') && (
+                  <div className="feed-acciones">
+                    {p.permite_inscripcion &&
+                      (p.inscrito ? (
+                        <span className="feed-inscrito">Ya estás inscrito</span>
+                      ) : (
+                        <button type="button" className="feed-boton azul" onClick={() => abrirDialogo(p)}>
+                          Inscribirme
+                        </button>
+                      ))}
+                    {p.tipo === 'campana' && (
+                      <button type="button" className="feed-boton azul" onClick={() => copiarEnlace(p.id)}>
+                        {copiadoId === p.id ? '¡Copiado!' : 'Copiar mi enlace'}
                       </button>
-                    ))}
-                  {p.tipo === 'campana' && (
-                    <button type="button" className="feed-boton amarillo" onClick={() => copiarEnlace(p.id)}>
-                      {copiadoId === p.id ? '¡Copiado!' : 'Copiar mi enlace'}
-                    </button>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
+              </div>
             </article>
           ))}
       </div>

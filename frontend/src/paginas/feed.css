@@ -11,7 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 24px 16px;
 }
@@ -24,92 +24,142 @@
 
 /* ---------- Tarjeta ---------- */
 .feed-pagina .feed-tarjeta {
-  padding: 16px 20px;
+  overflow: hidden;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
 }
 
-.feed-pagina .feed-cabecera {
+/* Banda de color con ícono, tipo y tiempo */
+.feed-pagina .feed-banda {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  padding: 22px 24px;
+  background: var(--banda);
+  color: var(--banda-texto);
 }
 
-.feed-pagina .feed-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fdc400;
-  color: #1b4a78;
-  font-size: 12px;
-  font-weight: 800;
+.feed-pagina .feed-icono {
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
-.feed-pagina .feed-quien {
-  flex: 1;
+.feed-pagina .feed-banda-texto {
   min-width: 0;
 }
 
-.feed-pagina .feed-quien strong {
+.feed-pagina .feed-banda-texto strong {
   display: block;
-  font-size: 13px;
-}
-
-.feed-pagina .feed-quien small {
   font-size: 12px;
-  color: #64748b;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
-.feed-pagina .feed-tipo {
-  padding: 4px 10px;
+.feed-pagina .feed-banda-texto small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--banda-tiempo);
+}
+
+.feed-pagina .feed-nuevo {
+  margin-left: auto;
+  padding: 4px 12px;
   border-radius: 999px;
+  background: #fff;
+  color: var(--banda-nuevo);
   font-size: 11px;
+  font-weight: 800;
+}
+
+/* Colores por tipo */
+.feed-pagina .feed-tarjeta.noticia {
+  --banda: #1d3557;
+  --banda-texto: #fdc400;
+  --banda-tiempo: #c6d3e4;
+  --banda-nuevo: #1d3557;
+}
+
+.feed-pagina .feed-tarjeta.campana {
+  --banda: #fdc400;
+  --banda-texto: #412402;
+  --banda-tiempo: #5c4300;
+  --banda-nuevo: #412402;
+}
+
+.feed-pagina .feed-tarjeta.evento {
+  --banda: #1f6b3d;
+  --banda-texto: #fff;
+  --banda-tiempo: #d9f0e1;
+  --banda-nuevo: #1f6b3d;
+}
+
+.feed-pagina .feed-tarjeta.capacitacion {
+  --banda: #296bab;
+  --banda-texto: #fff;
+  --banda-tiempo: #dbe8f6;
+  --banda-nuevo: #296bab;
+}
+
+/* Las noticias son más grandes; la destacada (la primera) más aún */
+.feed-pagina .feed-tarjeta.noticia .feed-banda {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.feed-pagina .feed-tarjeta.noticia .feed-icono {
+  width: 44px;
+  height: 44px;
+}
+
+.feed-pagina .feed-tarjeta.destacada .feed-banda {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.feed-pagina .feed-tarjeta.destacada .feed-icono {
+  width: 48px;
+  height: 48px;
+}
+
+/* Cuerpo */
+.feed-pagina .feed-cuerpo {
+  padding: 22px 24px 24px;
+}
+
+.feed-pagina .feed-cuerpo h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
   font-weight: 700;
-  white-space: nowrap;
-}
-
-.feed-pagina .feed-tipo.noticia {
-  background: #e2e8f0;
-  color: #475569;
-}
-
-.feed-pagina .feed-tipo.evento {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.feed-pagina .feed-tipo.capacitacion {
-  background: #e3eef9;
-  color: #1b4a78;
-}
-
-.feed-pagina .feed-tipo.campana {
-  background: #fff3c4;
-  color: #7a5a00;
-}
-
-.feed-pagina .feed-tarjeta h2 {
-  margin: 14px 0 6px;
-  font-size: 17px;
-  font-weight: 700;
+  line-height: 1.3;
   overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-tarjeta.noticia h2 {
+  font-size: 22px;
+}
+
+.feed-pagina .feed-tarjeta.destacada h2 {
+  font-size: 24px;
 }
 
 .feed-pagina .feed-contenido {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: #475569;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+.feed-pagina .feed-tarjeta.noticia .feed-contenido {
+  font-size: 15px;
+}
+
 .feed-pagina .feed-dato {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 13px;
   color: #475569;
   overflow-wrap: anywhere;
@@ -125,7 +175,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .feed-pagina .feed-inscrito {
@@ -162,15 +212,6 @@
 
 .feed-pagina .feed-boton.azul:hover {
   background: #1b4a78;
-}
-
-.feed-pagina .feed-boton.amarillo {
-  background: #fdc400;
-  color: #191c1e;
-}
-
-.feed-pagina .feed-boton.amarillo:hover {
-  background: #e5b000;
 }
 
 .feed-pagina .feed-boton.gris {
@@ -273,8 +314,34 @@
     padding: 16px 12px;
   }
 
-  .feed-pagina .feed-tarjeta {
-    padding: 14px 16px;
+  .feed-pagina .feed-banda {
+    padding: 16px 18px;
+  }
+
+  .feed-pagina .feed-tarjeta.noticia .feed-banda {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .feed-pagina .feed-tarjeta.destacada .feed-banda {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .feed-pagina .feed-cuerpo {
+    padding: 18px;
+  }
+
+  .feed-pagina .feed-cuerpo h2 {
+    font-size: 18px;
+  }
+
+  .feed-pagina .feed-tarjeta.noticia h2 {
+    font-size: 20px;
+  }
+
+  .feed-pagina .feed-tarjeta.destacada h2 {
+    font-size: 22px;
   }
 
   .feed-pagina .feed-acciones .feed-boton {
