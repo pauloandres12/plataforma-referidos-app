@@ -1,0 +1,287 @@
+/* Inicio del socio: feed de publicaciones. Todo empieza por .feed-pagina para no
+   heredar los estilos globales de index.css (label, nav, input, button, form) */
+.feed-pagina {
+  min-height: 100vh;
+  background: #f3f4f8;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  color: #191c1e;
+}
+
+.feed-pagina .feed-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.feed-pagina .feed-saludo {
+  margin: 0;
+  font-size: 22px;
+  color: #1b4a78;
+}
+
+/* ---------- Tarjeta ---------- */
+.feed-pagina .feed-tarjeta {
+  padding: 16px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.feed-pagina .feed-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feed-pagina .feed-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fdc400;
+  color: #1b4a78;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.feed-pagina .feed-quien {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-pagina .feed-quien strong {
+  display: block;
+  font-size: 13px;
+}
+
+.feed-pagina .feed-quien small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.feed-pagina .feed-tipo {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.feed-pagina .feed-tipo.noticia {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.feed-pagina .feed-tipo.evento {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.feed-pagina .feed-tipo.capacitacion {
+  background: #e3eef9;
+  color: #1b4a78;
+}
+
+.feed-pagina .feed-tipo.campana {
+  background: #fff3c4;
+  color: #7a5a00;
+}
+
+.feed-pagina .feed-tarjeta h2 {
+  margin: 14px 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-contenido {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-dato {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-dato a {
+  color: #296bab;
+  font-weight: 600;
+}
+
+.feed-pagina .feed-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.feed-pagina .feed-inscrito {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+.feed-pagina button {
+  width: auto;
+  margin: 0;
+  font-family: inherit;
+  filter: none;
+  cursor: pointer;
+}
+
+.feed-pagina .feed-boton {
+  min-height: 40px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.feed-pagina .feed-boton.azul {
+  background: #296bab;
+  color: #fff;
+}
+
+.feed-pagina .feed-boton.azul:hover {
+  background: #1b4a78;
+}
+
+.feed-pagina .feed-boton.amarillo {
+  background: #fdc400;
+  color: #191c1e;
+}
+
+.feed-pagina .feed-boton.amarillo:hover {
+  background: #e5b000;
+}
+
+.feed-pagina .feed-boton.gris {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.feed-pagina .feed-boton.gris:hover {
+  background: #e2e8f0;
+}
+
+.feed-pagina .feed-boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.feed-pagina .feed-boton:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
+/* ---------- Mensajes ---------- */
+.feed-pagina .feed-mensaje {
+  margin: 0;
+  padding: 32px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+.feed-pagina .feed-mensaje.error {
+  border-color: #ffdad6;
+  background: #ffdad6;
+  color: #93000a;
+}
+
+/* ---------- Diálogo de inscripción ---------- */
+.feed-pagina .feed-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.feed-pagina .feed-dialogo {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.feed-pagina .feed-dialogo h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #1b4a78;
+  overflow-wrap: anywhere;
+}
+
+.feed-pagina .feed-dialogo p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.feed-pagina .feed-dialogo p.feed-dato {
+  font-size: 13px;
+}
+
+.feed-pagina .feed-dialogo .feed-ok {
+  font-weight: 700;
+  color: #166534;
+}
+
+.feed-pagina .feed-dialogo .feed-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ffdad6;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ba1a1a;
+}
+
+.feed-pagina .feed-dialogo-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .feed-pagina .feed-columna {
+    padding: 16px 12px;
+  }
+
+  .feed-pagina .feed-tarjeta {
+    padding: 14px 16px;
+  }
+
+  .feed-pagina .feed-acciones .feed-boton {
+    flex: 1 1 100%;
+  }
+
+  .feed-pagina .feed-dialogo-botones .feed-boton {
+    flex: 1;
+  }
+}

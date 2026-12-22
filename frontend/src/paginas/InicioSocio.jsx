@@ -1,13 +1,40 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { API } from '../api'
-import './inicio.css'
-import logoIcono from '../assets/login/logo-icono.svg'
+import BarraSocio from '../componentes/BarraSocio'
+import './feed.css'
+
+const TEXTO_TIPO = { noticia: 'Noticia', evento: 'Evento', capacitacion: 'Capacitación', campana: 'Campaña' }
+
+function formatearFechaHora(fecha) {
+  return new Date(fecha).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' })
+}
+
+function tiempoRelativo(fecha) {
+  const segundos = Math.max(0, Math.floor((Date.now() - new Date(fecha).getTime()) / 1000))
+  if (segundos < 60) return 'Justo ahora'
+  const minutos = Math.floor(segundos / 60)
+  if (minutos < 60) return minutos === 1 ? 'Hace 1 minuto' : `Hace ${minutos} minutos`
+  const horas = Math.floor(minutos / 60)
+  if (horas < 24) return horas === 1 ? 'Hace 1 hora' : `Hace ${horas} horas`
+  const dias = Math.floor(horas / 24)
+  if (dias === 1) return 'Ayer'
+  if (dias < 7) return `Hace ${dias} días`
+  return new Date(fecha).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' })
+}
 
 function InicioSocio() {
   const navigate = useNavigate()
   const [usuario, setUsuario] = useState(null)
-  const [copiado, setCopiado] = useState(false)
+  const [publicaciones, setPublicaciones] = useState([])
+  const [carga, setCarga] = useState('cargando') // 'cargando', 'listo' o 'error'
+  const [copiadoId, setCopiadoId] = useState(null)
+
+  // Diálogo de inscripción
+  const [seleccion, setSeleccion] = useState(null) // la publicación elegida
+  const [inscrito, setInscrito] = useState(false) // true cuando el servidor confirmó
+  const [enviando, setEnviando] = useState(false)
+  const [errorDialogo, setErrorDialogo] = useState(null)
 
   useEffect(() => {
     fetch(`${API}/auth/yo`, { credentials: 'include' })
@@ -16,151 +43,192 @@ function InicioSocio() {
         return res.json()
       })
       .then((json) => {
-        if (json.usuario.rol === 'administrador') navigate('/admin')
-        else setUsuario(json.usuario)
+        if (json.usuario.rol === 'administrador') {
+          navigate('/admin')
+          return
+        }
+        setUsuario(json.usuario)
+        return fetch(`${API}/publicaciones`, { credentials: 'include' })
+          .then((res) => {
+            if (!res.ok) throw new Error('No se pudo cargar')
+            return res.json()
+          })
+          .then((datos) => {
+            setPublicaciones(datos.publicaciones)
+            setCarga('listo')
+          })
+          .catch(() => setCarga('error'))
       })
       .catch(() => navigate('/login'))
   }, [navigate])
 
-  const cerrarSesion = async () => {
-    await fetch(`${API}/auth/logout`, { method: 'POST', credentials: 'include' })
-    navigate('/login')
+  // Escape cierra el diálogo (salvo mientras se envía)
+  useEffect(() => {
+    if (!seleccion) return
+    const alPresionar = (e) => {
+      if (e.key === 'Escape' && !enviando) cerrarDialogo()
+    }
+    document.addEventListener('keydown', alPresionar)
+    return () => document.removeEventListener('keydown', alPresionar)
+  }, [seleccion, enviando])
+
+  function abrirDialogo(p) {
+    setSeleccion(p)
+    setInscrito(false)
+    setErrorDialogo(null)
   }
 
-  if (!usuario) return <p style={{ padding: 32 }}>Cargando...</p>
+  function cerrarDialogo() {
+    setSeleccion(null)
+    setInscrito(false)
+    setErrorDialogo(null)
+  }
 
-  const enlace = `${window.location.origin}/invitacion?ref=${usuario.codigo_referido}`
-  const iniciales = `${usuario.nombres[0] || ''}${usuario.apellidos[0] || ''}`.toUpperCase()
+  const confirmarInscripcion = async () => {
+    setEnviando(true)
+    setErrorDialogo(null)
+    try {
+      const res = await fetch(`${API}/publicaciones/${seleccion.id}/inscripcion`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      const json = await res.json()
+      if (res.ok) {
+        setInscrito(true)
+        setPublicaciones((lista) => lista.map((p) => (p.id === seleccion.id ? { ...p, inscrito: true } : p)))
+      } else {
+        setErrorDialogo(json.mensaje || 'No se pudo completar la inscripción.')
+      }
+    } catch {
+      setErrorDialogo('No se pudo conectar con el servidor.')
+    } finally {
+      setEnviando(false)
+    }
+  }
 
-  const copiar = async () => {
+  const copiarEnlace = async (id) => {
+    const enlace = `${window.location.origin}/invitacion?ref=${usuario.codigo_referido}`
     try {
       await navigator.clipboard.writeText(enlace)
-      setCopiado(true)
-      setTimeout(() => setCopiado(false), 2000)
+      setCopiadoId(id)
+      setTimeout(() => setCopiadoId(null), 2000)
     } catch {
       window.prompt('Copia tu enlace:', enlace)
     }
   }
 
+  if (!usuario) return <p style={{ padding: 32 }}>Cargando...</p>
+
   return (
-    <div className="ini-pagina">
-      <header className="ini-header">
-        <div className="ini-marca">
-          <div className="ini-logo">
-            <img src={logoIcono} alt="" />
-          </div>
-          <div>
-            <div className="ini-marca-nombre">
-              Coopera <span>++</span>
-            </div>
-            <div className="ini-marca-sub">PADRE JULIÁN LORENTE</div>
-          </div>
-        </div>
+    <div className="feed-pagina">
+      <BarraSocio usuario={usuario} />
 
-        <div className="ini-menu">
-          <span className="activo">Inicio</span>
-          <Link to="/perfil">Mis Referidos</Link>
-          <span title="Próximamente">Puntos y Recompensas</span>
-          <span title="Próximamente">Aprende</span>
-          <span title="Próximamente">Comunidad</span>
-        </div>
+      <div className="feed-columna">
+        <h1 className="feed-saludo">Hola, {usuario.nombres.split(' ')[0]}</h1>
 
-        <div className="ini-derecha">
-          <span className="ini-puntos-pill">★ {usuario.puntos} pts</span>
-          <span className="ini-estado-pill">SOCIO ACTIVO</span>
-          <div className="ini-avatar">{iniciales}</div>
-          <div className="ini-usuario">
-            {usuario.nombres} {usuario.apellidos[0]}.
-            <small>{usuario.codigo_referido}</small>
-          </div>
-          <button className="ini-salir" onClick={cerrarSesion}>
-            Cerrar sesión
-          </button>
-        </div>
-      </header>
+        {carga === 'cargando' && <p className="feed-mensaje">Cargando publicaciones...</p>}
 
-      <div className="ini-contenido">
-        <div className="ini-saludo">
-          <h1>Hola, {usuario.nombres} 👋</h1>
-          <p>Panel principal de socio · {usuario.correo}</p>
-        </div>
+        {carga === 'error' && (
+          <p className="feed-mensaje error" role="alert">
+            No se pudo cargar el inicio. Intenta de nuevo.
+          </p>
+        )}
 
-        <div className="ini-kpis">
-          <div className="ini-kpi">
-            <div className="ini-kpi-titulo">Puntos acumulados</div>
-            <div className="ini-kpi-valor dorado">{usuario.puntos} pts</div>
-            <div className="ini-kpi-nota">Gana puntos con tus referidos</div>
-          </div>
-          <div className="ini-kpi">
-            <div className="ini-kpi-titulo">Nivel de socio</div>
-            <div className="ini-kpi-valor">Bronce</div>
-            <div className="ini-kpi-nota">1.000 pts para Nivel Plata</div>
-          </div>
-          <div className="ini-kpi">
-            <div className="ini-kpi-titulo">Personas invitadas</div>
-            <div className="ini-kpi-valor">{usuario.invitados}</div>
-            <div className="ini-kpi-nota">{usuario.invitados_activos} con cuenta activa</div>
-          </div>
-          <div className="ini-kpi">
-            <div className="ini-kpi-titulo">Insignias ganadas</div>
-            <div className="ini-kpi-valor">0</div>
-            <div className="ini-kpi-nota">Próxima: Primer referido</div>
-          </div>
-        </div>
+        {carga === 'listo' && publicaciones.length === 0 && (
+          <p className="feed-mensaje">Aún no hay publicaciones. Vuelve pronto.</p>
+        )}
 
-        <div className="ini-fila">
-          <div className="ini-banner">
-            <span className="ini-chip">CAMPAÑA VIGENTE</span>
-            <h2>Recomienda a un amigo y gana puntos</h2>
-            <p>Comparte tu enlace. Cuando tu invitado se registre, quedará vinculado a tu cuenta.</p>
-            <div className="ini-enlace">
-              <code>{enlace}</code>
-              <button className="ini-copiar" onClick={copiar}>
-                {copiado ? '¡Copiado!' : 'Copiar enlace'}
-              </button>
-            </div>
-            <div className="ini-codigo">
-              Tu código de referido: <b>{usuario.codigo_referido}</b>
-            </div>
-          </div>
-
-          <div className="ini-caja">
-            <h3>Notificaciones</h3>
-            <div className="ini-noti">
-              Bienvenido a Coopera ++
-              <small>Tu cuenta está activa</small>
-            </div>
-            {usuario.invitados > 0 && (
-              <div className="ini-noti">
-                {usuario.invitados} persona(s) se registraron con tu enlace
-                <small>{usuario.invitados_activos} ya tienen la cuenta activa</small>
+        {carga === 'listo' &&
+          publicaciones.map((p) => (
+            <article key={p.id} id={`pub-${p.id}`} className="feed-tarjeta">
+              <div className="feed-cabecera">
+                <div className="feed-logo">PJL</div>
+                <div className="feed-quien">
+                  <strong>Cooperativa Padre Julián Lorente</strong>
+                  <small>{tiempoRelativo(p.creado_en)}</small>
+                </div>
+                <span className={`feed-tipo ${p.tipo}`}>{TEXTO_TIPO[p.tipo]}</span>
               </div>
-            )}
-            <div className="ini-noti">
-              Completa tu perfil
-              <small>Próximamente</small>
-            </div>
-          </div>
-        </div>
 
-        <div className="ini-accesos">
-          <div className="ini-acceso">
-            <strong>Próximo taller</strong>
-            <small>Ahorro inteligente para tu familia</small>
-            <span className="ini-pronto">Próximamente</span>
-          </div>
-          <div className="ini-acceso">
-            <strong>Reto de la semana</strong>
-            <small>Invita a 1 amigo y gana +50 pts</small>
-            <span className="ini-pronto">Próximamente</span>
-          </div>
-          <div className="ini-acceso">
-            <strong>Juego financiero</strong>
-            <small>Trivia cooperativa (+30 pts)</small>
-            <span className="ini-pronto">Próximamente</span>
+              <h2>{p.titulo}</h2>
+              <p className="feed-contenido">{p.contenido}</p>
+
+              {p.fecha_evento && <p className="feed-dato">Fecha: {formatearFechaHora(p.fecha_evento)}</p>}
+              {p.lugar && <p className="feed-dato">Lugar: {p.lugar}</p>}
+              {p.enlace_externo && (
+                <p className="feed-dato">
+                  <a href={p.enlace_externo} target="_blank" rel="noopener noreferrer">
+                    Más información
+                  </a>
+                </p>
+              )}
+
+              {(p.permite_inscripcion || p.tipo === 'campana') && (
+                <div className="feed-acciones">
+                  {p.permite_inscripcion &&
+                    (p.inscrito ? (
+                      <span className="feed-inscrito">Ya estás inscrito</span>
+                    ) : (
+                      <button type="button" className="feed-boton azul" onClick={() => abrirDialogo(p)}>
+                        Inscribirme
+                      </button>
+                    ))}
+                  {p.tipo === 'campana' && (
+                    <button type="button" className="feed-boton amarillo" onClick={() => copiarEnlace(p.id)}>
+                      {copiadoId === p.id ? '¡Copiado!' : 'Copiar mi enlace'}
+                    </button>
+                  )}
+                </div>
+              )}
+            </article>
+          ))}
+      </div>
+
+      {seleccion && (
+        <div className="feed-fondo">
+          <div className="feed-dialogo" role="dialog" aria-modal="true" aria-labelledby="feed-dialogo-titulo">
+            <h2 id="feed-dialogo-titulo">{seleccion.titulo}</h2>
+            {seleccion.fecha_evento && <p className="feed-dato">Fecha: {formatearFechaHora(seleccion.fecha_evento)}</p>}
+            {seleccion.lugar && <p className="feed-dato">Lugar: {seleccion.lugar}</p>}
+
+            {inscrito ? (
+              <>
+                <p className="feed-ok" role="status">
+                  ¡Quedaste inscrito!
+                </p>
+                <div className="feed-dialogo-botones">
+                  <button type="button" className="feed-boton azul" onClick={cerrarDialogo} autoFocus>
+                    Listo
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>¿Confirmas tu inscripción?</p>
+                {errorDialogo && (
+                  <p className="feed-error" role="alert">
+                    {errorDialogo}
+                  </p>
+                )}
+                <div className="feed-dialogo-botones">
+                  <button type="button" className="feed-boton gris" onClick={cerrarDialogo} disabled={enviando}>
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    className="feed-boton azul"
+                    onClick={confirmarInscripcion}
+                    disabled={enviando}
+                    autoFocus
+                  >
+                    {enviando ? 'Enviando...' : 'Confirmar'}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }
