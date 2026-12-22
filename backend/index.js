@@ -43,6 +43,8 @@ app.use('/api/publicaciones', require('./routes/publicaciones'));
 
 app.use('/api/notificaciones', require('./routes/notificaciones'));
 
+app.use('/api/reportes', require('./routes/reportes'));
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
