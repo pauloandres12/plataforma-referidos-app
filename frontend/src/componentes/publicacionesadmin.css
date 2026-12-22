@@ -1,5 +1,8 @@
 /* Sección Publicaciones del panel del administrador */
 .pub-seccion {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
   font-family: 'Inter', Arial, Helvetica, sans-serif;
   color: #191c1e;
 }
@@ -21,7 +24,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 640px;
   margin-top: 24px;
   padding: 20px;
   border: 1px solid #e2e8f0;
@@ -186,7 +188,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 640px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -262,7 +263,6 @@
 }
 
 .pub-mensaje {
-  max-width: 640px;
   margin: 12px 0 0;
   padding: 24px 16px;
   border: 1px solid #e2e8f0;
