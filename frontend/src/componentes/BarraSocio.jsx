@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import './barrasocio.css'
+import Notificaciones from './Notificaciones'
 import logoIcono from '../assets/login/logo-icono.svg'
 
 function BarraSocio({ usuario }) {
@@ -35,12 +36,7 @@ function BarraSocio({ usuario }) {
       </nav>
 
       <div className="bs-derecha">
-        <button type="button" className="bs-campana" aria-label="Notificaciones">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-            <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-          </svg>
-        </button>
+        <Notificaciones />
         <div className="bs-avatar">{iniciales}</div>
         <button type="button" className="bs-salir" onClick={cerrarSesion}>
           Salir

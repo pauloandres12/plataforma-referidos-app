@@ -34,9 +34,16 @@
 /* ---------- Tarjeta ---------- */
 .feed-pagina .feed-tarjeta {
   overflow: hidden;
+  scroll-margin-top: 16px;
+  transition: box-shadow 0.6s ease;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   background: #fff;
+}
+
+/* Resaltado temporal al llegar desde una notificación */
+.feed-pagina .feed-tarjeta.feed-resaltada {
+  box-shadow: 0 0 0 4px rgba(41, 107, 171, 0.35);
 }
 
 /* Banda de color con ícono, tipo y tiempo */

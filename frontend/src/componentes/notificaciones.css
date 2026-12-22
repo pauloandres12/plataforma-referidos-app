@@ -1,0 +1,201 @@
+/* Campana y panel de notificaciones. Los botones definen todo de forma explícita
+   porque index.css tiene estilos globales para button */
+.notif-contenedor {
+  position: relative;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+.notif-contenedor .notif-boton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f8;
+  color: #475569;
+  font-family: inherit;
+  filter: none;
+  cursor: pointer;
+}
+
+.notif-contenedor .notif-boton:hover {
+  background: #e2e8f0;
+  filter: none;
+}
+
+.notif-contenedor .notif-boton:focus-visible,
+.notif-contenedor .notif-todas:focus-visible,
+.notif-contenedor .notif-item:focus-visible {
+  outline: 2px solid #296bab;
+  outline-offset: 2px;
+}
+
+.notif-contenedor .notif-globo {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #fdc400;
+  color: #191c1e;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ---------- Panel ---------- */
+.notif-contenedor .notif-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-height: 70vh;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  color: #191c1e;
+}
+
+.notif-contenedor .notif-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 15px;
+}
+
+.notif-contenedor .notif-todas {
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #296bab;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  filter: none;
+  cursor: pointer;
+}
+
+.notif-contenedor .notif-todas:hover {
+  background: transparent;
+  text-decoration: underline;
+  filter: none;
+}
+
+.notif-contenedor .notif-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notif-contenedor .notif-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid #eef1f5;
+  border-radius: 0;
+  background: #fff;
+  color: #191c1e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  filter: none;
+  cursor: pointer;
+}
+
+.notif-contenedor .notif-item.no-leida {
+  background: #eef5fc;
+}
+
+.notif-contenedor .notif-item:hover {
+  background: #e3eef9;
+  filter: none;
+}
+
+.notif-contenedor .notif-circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e3eef9;
+  color: #296bab;
+  flex-shrink: 0;
+}
+
+.notif-contenedor .notif-icono {
+  width: 20px;
+  height: 20px;
+}
+
+.notif-contenedor .notif-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notif-contenedor .notif-texto strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notif-contenedor .notif-texto small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.notif-contenedor .notif-punto {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #296bab;
+  flex-shrink: 0;
+}
+
+.notif-contenedor .notif-vacio {
+  margin: 0;
+  padding: 32px 16px;
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* ---------- Celular: el panel va fijo, justo debajo de la barra ---------- */
+@media (max-width: 600px) {
+  .notif-contenedor .notif-panel {
+    position: fixed;
+    top: var(--notif-top, 120px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100vh - var(--notif-top, 120px) - 16px);
+  }
+}
