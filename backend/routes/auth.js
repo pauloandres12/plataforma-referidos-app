@@ -167,8 +167,8 @@ router.get('/yo', verificarToken, async (req, res) => {
   try {
     const [filas] = await db.query(
       `SELECT u.id, u.nombres, u.apellidos, u.correo, u.rol, u.estado, u.codigo_referido,
-              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id) AS invitados,
-              (SELECT COUNT(*) FROM usuarios r WHERE r.referido_por = u.id AND r.rol = 'socio' AND r.estado = 'activa') AS invitados_activos,
+              (SELECT COUNT(*) FROM referidos r WHERE r.invitado_por = u.id) AS invitados,
+              (SELECT COUNT(*) FROM referidos r WHERE r.invitado_por = u.id AND r.estado = 'efectivo') AS invitados_activos,
               (SELECT COALESCE(SUM(m.puntos), 0) FROM movimientos_puntos m WHERE m.usuario_id = u.id) AS puntos
        FROM usuarios u WHERE u.id = ?`,
       [req.usuario.id]
@@ -184,24 +184,14 @@ router.get('/yo', verificarToken, async (req, res) => {
   }
 });
 
-// Personas que invitó el socio con sesión. Sin cédula, correo ni teléfono (LOPDP)
+// Personas que invitó el socio con sesión. Sin cédula (LOPDP)
 router.get('/mis-referidos', verificarToken, soloRol('socio'), async (req, res) => {
   try {
-    const [filas] = await db.query(
-      `SELECT nombres, apellidos, producto_interes, rol, estado, creado_en,
-              (SELECT COALESCE(SUM(m.puntos), 0) FROM movimientos_puntos m
-               WHERE m.referido_id = usuarios.id AND m.usuario_id = ?) AS puntos
-       FROM usuarios WHERE referido_por = ? ORDER BY creado_en DESC`,
-      [req.usuario.id, req.usuario.id]
+    const [referidos] = await db.query(
+      `SELECT id, nombres, apellidos, estado, creado_en, efectivo_en
+       FROM referidos WHERE invitado_por = ? ORDER BY creado_en DESC`,
+      [req.usuario.id]
     );
-    const referidos = filas.map((f) => ({
-      nombres: f.nombres,
-      apellidos: f.apellidos,
-      producto: f.producto_interes,
-      fecha: f.creado_en,
-      etapa: f.rol === 'socio' && f.estado === 'activa' ? 'efectivo' : 'registrado',
-      puntos: Number(f.puntos),
-    }));
     res.json({ referidos });
   } catch (error) {
     console.error(error);
