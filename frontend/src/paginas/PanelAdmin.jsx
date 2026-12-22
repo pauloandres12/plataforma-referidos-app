@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { API } from '../api'
 import './admin.css'
 import logoIcono from '../assets/login/logo-icono.svg'
+import PublicacionesAdmin from '../componentes/PublicacionesAdmin'
 
 const PRODUCTO = { ahorro: 'Ahorro', credito: 'Crédito', inversion: 'Inversión' }
 const PESTANAS = [
@@ -18,6 +19,7 @@ function PanelAdmin() {
   const [usuarios, setUsuarios] = useState([])
   const [pestana, setPestana] = useState('pendiente')
   const [aviso, setAviso] = useState(null)
+  const [seccion, setSeccion] = useState('usuarios') // 'usuarios' o 'publicaciones'
 
   const cargarUsuarios = useCallback(async () => {
     const res = await fetch(`${API}/admin/usuarios`, { credentials: 'include' })
@@ -82,7 +84,20 @@ function PanelAdmin() {
           </div>
         </div>
 
-        <div className="adm-item activo">Usuarios</div>
+        <button
+          type="button"
+          className={`adm-item${seccion === 'usuarios' ? ' activo' : ''}`}
+          onClick={() => setSeccion('usuarios')}
+        >
+          Usuarios
+        </button>
+        <button
+          type="button"
+          className={`adm-item${seccion === 'publicaciones' ? ' activo' : ''}`}
+          onClick={() => setSeccion('publicaciones')}
+        >
+          Publicaciones
+        </button>
         <div className="adm-item">Referidos <small>Próximamente</small></div>
         <div className="adm-item">Campañas y retos <small>Próximamente</small></div>
         <div className="adm-item">Recompensas <small>Próximamente</small></div>
@@ -97,7 +112,13 @@ function PanelAdmin() {
         </div>
       </aside>
 
-      <div className="adm-contenido">
+      {seccion === 'publicaciones' && (
+        <div className="adm-contenido">
+          <PublicacionesAdmin />
+        </div>
+      )}
+
+      <div className="adm-contenido" hidden={seccion !== 'usuarios'}>
         <div className="adm-migas">PLATAFORMA COOPERA ++ · SEGURIDAD Y CONTROL</div>
         <h1>Gestión de Usuarios</h1>
         <p>Verifica y activa las cuentas nuevas de socios.</p>
