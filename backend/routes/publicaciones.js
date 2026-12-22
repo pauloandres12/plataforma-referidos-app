@@ -6,6 +6,14 @@ const router = express.Router();
 
 const TIPOS = ['noticia', 'evento', 'capacitacion', 'campana'];
 
+// Mensaje de la notificación según el tipo de publicación
+const MENSAJE_NOTIFICACION = {
+  noticia: 'Nueva noticia de la Cooperativa',
+  evento: 'Nuevo evento de la Cooperativa',
+  capacitacion: 'Nueva capacitación de la Cooperativa',
+  campana: 'Nueva campaña de la Cooperativa',
+};
+
 router.use(verificarToken);
 
 function errorServidor(res, error) {
@@ -145,9 +153,9 @@ router.post('/', soloRol('administrador'), async (req, res) => {
     if (notificar === true) {
       await conexion.query(
         `INSERT INTO notificaciones (usuario_id, tipo, titulo, mensaje, publicacion_id)
-         SELECT id, 'publicacion', ?, 'Nueva publicación de la Cooperativa', ?
+         SELECT id, 'publicacion', ?, ?, ?
          FROM usuarios WHERE rol = 'socio' AND estado = 'activa'`,
-        [titulo, resultado.insertId]
+        [titulo, MENSAJE_NOTIFICACION[tipo], resultado.insertId]
       );
     }
 
