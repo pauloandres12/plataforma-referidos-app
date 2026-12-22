@@ -9,6 +9,10 @@ const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
+// Anexo de cartera: el CSV llega como texto en el JSON y puede pesar más de 100 kb.
+// Va ANTES del express.json() global, por eso lleva su propio cookieParser (verificarToken lee la cookie).
+app.use('/api/cartera', cookieParser(), express.json({ limit: '2mb' }), require('./routes/cartera'));
+
 app.use(express.json());
 app.use(cookieParser());
 
